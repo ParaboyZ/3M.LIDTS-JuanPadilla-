@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace _3M.LIDTS_JuanPadilla_
@@ -15,11 +8,35 @@ namespace _3M.LIDTS_JuanPadilla_
         public Form1()
         {
             InitializeComponent();
+
+            this.AcceptButton = butAceptar;
+            this.CancelButton = butCancelar;
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void butAceptar_Click(object sender, EventArgs e)
         {
+            string nombre = tbNombre.Text.Trim();
 
+            if (string.IsNullOrEmpty(nombre))
+            {
+                MessageBox.Show("El campo de nombre no puede estar vacío.",
+                                "Error de Validación",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+
+                tbNombre.Focus();
+                return;
+            }
+
+            MessageBox.Show($"Hola Bienvenido: {nombre}",
+                            "Programacion Avanzada",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+        }
+
+        private void butCancelar_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
